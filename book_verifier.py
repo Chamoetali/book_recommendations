@@ -51,7 +51,7 @@ def verify_books(
     started_at = time.perf_counter()
     print(f"[verify] sending {len(candidate_books)} candidates to OpenAI")
     response = client.beta.chat.completions.parse(
-        model="gpt-4o",
+        model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"PROFILE:\n{json.dumps(clean_profile)}\n\nCANDIDATES:\n{json.dumps(candidate_books)}"}

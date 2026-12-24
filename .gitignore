@@ -9,3 +9,4 @@ catalog_runtime.pkl
 space_data/
 __pycache__/
 .env
+.venv/
